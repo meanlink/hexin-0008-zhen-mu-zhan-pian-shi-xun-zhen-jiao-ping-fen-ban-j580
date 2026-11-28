@@ -12,6 +12,10 @@ export const needle = {
     const response = await post('/felts/' + segment(code) + '/boundary');
     return pollJob(response.job_id);
   },
+  async blind() {
+    const response = await post('/felts/blind');
+    return pollJob(response.job_id);
+  },
   slips: () => api('/practice'),
   issue: body => post('/practice', body),
   verify: (code, ordinal, body) => post('/practice/' + segment(code) + '/' + ordinal + '/verify', body)
